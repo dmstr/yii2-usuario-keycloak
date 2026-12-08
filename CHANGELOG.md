@@ -7,6 +7,23 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Require `web-token/jwt-library` `^4.3.1` instead of the abandoned web-token 3.x split
+  packages (`jwt-checker`, `jwt-key-mgmt`, `jwt-signature-algorithm-hmac|ecdsa|rsa`), which
+  pinned `jwt-library` to 3.x. The library is used by `yiisoft/yii2-authclient`'s
+  `OpenIdConnect` (base of `Da\User\AuthClient\Keycloak`) for id_token validation; the classes
+  and signatures it calls are unchanged in 4.3.1. web-token 4.x requires PHP >= 8.2.
+
+### Security
+
+- Moves off web-token 3.x: every 3.x release of `web-token/jwt-library` is affected by open
+  advisories (e.g. PKSA-jdx3-g8fs-b4gf, PKSA-y3xw-khw2-xjb1) that are fixed only in 4.2.10 /
+  4.3.1. With Composer's advisory blocking, projects depending on this package could no longer
+  resolve.
+
 ## [5.1.1]
 
 ### Fixed
